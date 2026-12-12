@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  font-size: 85%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+button.rounded-button,
+a.rounded-button {
+  font-size: 0.85rem;
+  padding: 0.425rem 0.85rem;
+  border-radius: 9999px;
+}
+
+button.rounded-button span,
+a.rounded-button span {
+  font-size: 0.7875rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  height: 2.25rem;
+  font-size: 0.8125rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+select {
+  padding-right: 2rem;
+}
+
+/* Mela Shadow & Motion System */
+:root {
+  --shadow-level-1: 0 2px 6px rgba(35, 40, 38, 0.04);
+  --shadow-level-2: 0 4px 12px rgba(35, 40, 38, 0.06), 0 1px 3px rgba(35, 40, 38, 0.04);
+  --shadow-level-3: 0 8px 24px rgba(35, 40, 38, 0.08), 0 2px 6px rgba(35, 40, 38, 0.04);
+  --shadow-level-4: 0 16px 48px rgba(20, 25, 23, 0.14), 0 4px 12px rgba(20, 25, 23, 0.06);
+  --ease-mela: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark {
+  --shadow-level-1: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-level-2: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-level-3: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-level-4: 0 16px 48px rgba(0, 0, 0, 0.48);
+}
+
+article.rounded-card {
+  box-shadow: var(--shadow-level-1);
+  transition:
+    background-color 180ms var(--ease-mela),
+    border-color 180ms var(--ease-mela),
+    box-shadow 220ms var(--ease-mela),
+    transform 220ms var(--ease-mela);
+}
+
+article.rounded-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-level-3);
+}
+
+button.rounded-button,
+a.rounded-button {
+  transition:
+    background-color 180ms var(--ease-mela),
+    border-color 180ms var(--ease-mela),
+    box-shadow 220ms var(--ease-mela),
+    transform 180ms var(--ease-mela),
+    color 180ms var(--ease-mela);
+}
+
+button.rounded-button:hover:not(:disabled),
+a.rounded-button:hover {
+  box-shadow: var(--shadow-level-1);
+}
+
+button.rounded-button:active:not(:disabled),
+a.rounded-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  transition:
+    border-color 180ms var(--ease-mela),
+    box-shadow 180ms var(--ease-mela);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(51, 69, 50, 0.14);
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+.dark select:focus,
+.dark textarea:focus {
+  box-shadow: 0 0 0 3px rgba(183, 204, 178, 0.18);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mela-modal-enter {
+  animation: modalEnter 220ms var(--ease-mela) forwards;
+  box-shadow: var(--shadow-level-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  article.rounded-card,
+  button.rounded-button,
+  a.rounded-button,
+  input,
+  select,
+  textarea,
+  .mela-modal-enter {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* Mela Glassmorphism Surfaces */
+body {
+  background-image:
+    radial-gradient(at 12% 18%, rgba(159, 176, 155, 0.22) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(178, 174, 248, 0.18) 0px, transparent 45%),
+    radial-gradient(at 78% 85%, rgba(245, 220, 137, 0.16) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 12% 18%, rgba(57, 75, 55, 0.28) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(63, 56, 154, 0.22) 0px, transparent 45%),
+    radial-gradient(at 78% 85%, rgba(86, 69, 0, 0.16) 0px, transparent 50%);
+}
+
+aside.rounded-sidebar,
+header.rounded-card,
+section.rounded-card,
+article.rounded-card,
+.mela-modal-enter,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+[role="tablist"],
+button.rounded-button.border,
+a.rounded-button.border {
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+aside.rounded-sidebar,
+header.rounded-card,
+section.rounded-card,
+article.rounded-card.bg-light-surface,
+article.rounded-card.bg-light-surface-container-low,
+.mela-modal-enter {
+  background-color: rgba(255, 255, 255, 0.68);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.dark aside.rounded-sidebar,
+.dark header.rounded-card,
+.dark section.rounded-card,
+.dark article.rounded-card.dark\:bg-dark-surface,
+.dark article.rounded-card.dark\:bg-dark-surface-container-low,
+.dark .mela-modal-enter {
+  background-color: rgba(30, 30, 34, 0.68);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+header.rounded-card {
+  background-color: #FFFFFF;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.dark header.rounded-card {
+  background-color: #1E1E22;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mela-modal-enter {
+  background-color: #FFFFFF;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.dark .mela-modal-enter {
+  background-color: #1E1E22;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+table th,
+table td,
+table th span,
+table td span {
+  font-size: 0.9375rem;
+}
+
+@theme {
+  /* Brand & Accent Colors */
+  --color-sage: #9FB09B;
+  --color-sage-soft: #D3DDD0;
+  --color-cream: #F4F0E8;
+  --color-pale-yellow: #F5DC89;
+  --color-lavender: #B2AEF8;
+  --color-charcoal: #232326;
+
+  /* Light Mode Semantic Colors */
+  --color-light-success: #2F6F4E;
+  --color-light-success-soft: #E4F1EA;
+  --color-light-warning: #8C5E0C;
+  --color-light-warning-soft: #FDF3D7;
+  --color-light-primary: #334532;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D3E9CD;
+  --color-light-on-primary-container: #1E2D1D;
+  --color-light-secondary: #5851B4;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E3DFFF;
+  --color-light-on-secondary-container: #281D83;
+  --color-light-tertiary: #725C00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #F5DC89;
+  --color-light-on-tertiary-container: #3C2F00;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #7A0D0D;
+  --color-light-background: #EDF1EC;
+  --color-light-on-background: #1B1B1E;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F4EE;
+  --color-light-surface-container: #EFECE3;
+  --color-light-surface-container-high: #E4E1D8;
+  --color-light-on-surface: #1B1B1E;
+  --color-light-on-surface-variant: #525550;
+  --color-light-outline: #737770;
+  --color-light-outline-variant: #DCDAD1;
+
+  /* Dark Mode Semantic Colors */
+  --color-dark-success: #6FB38E;
+  --color-dark-success-soft: #1E3529;
+  --color-dark-warning: #E0B354;
+  --color-dark-warning-soft: #382C14;
+  --color-dark-primary: #B7CCB2;
+  --color-dark-on-primary: #1E2D1D;
+  --color-dark-primary-container: #394B37;
+  --color-dark-on-primary-container: #D3E9CD;
+  --color-dark-secondary: #C4C0FF;
+  --color-dark-on-secondary: #281D83;
+  --color-dark-secondary-container: #3F389A;
+  --color-dark-on-secondary-container: #E3DFFF;
+  --color-dark-tertiary: #F5DC89;
+  --color-dark-on-tertiary: #3C2F00;
+  --color-dark-tertiary-container: #564500;
+  --color-dark-on-tertiary-container: #FFF0C9;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #7A161A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #161619;
+  --color-dark-on-background: #ECEAE4;
+  --color-dark-surface: #1E1E22;
+  --color-dark-surface-container-lowest: #161619;
+  --color-dark-surface-container-low: #242429;
+  --color-dark-surface-container: #2C2C32;
+  --color-dark-surface-container-high: #36363D;
+  --color-dark-on-surface: #ECEAE4;
+  --color-dark-on-surface-variant: #A8AAA4;
+  --color-dark-outline: #8E928A;
+  --color-dark-outline-variant: #36363D;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-dropdown: 12px;
+  --radius-card: 16px;
+  --radius-modal: 16px;
+  --radius-sidebar: 20px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-section: 28px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-display: var(--font-lexend), "Lexend", sans-serif;
+  --font-headline: var(--font-lexend), "Lexend", sans-serif;
+  --font-metric: var(--font-lexend), "Lexend", sans-serif;
+  --font-title: var(--font-lexend), "Lexend", sans-serif;
+  --font-body: var(--font-lexend), "Lexend", sans-serif;
+  --font-label: var(--font-lexend), "Lexend", sans-serif;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-metric-lg: 26px;
+  --text-metric-lg--line-height: 32px;
+  --text-metric-lg--letter-spacing: -0.4px;
+  --text-metric-lg--font-weight: 700;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 500;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 220ms;
+  --transition-duration-surface-exit: 150ms;
+}
