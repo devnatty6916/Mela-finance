@@ -19,7 +19,7 @@ export default function IncomeExpenseChart() {
   const expensePath = `M ${data.expense.map((v, i) => `${X_COORDS[i]},${toY(v)}`).join(" L ")}`;
 
   return (
-    <article className="col-span-7 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-xl shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+    <article className="lg:col-span-7 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-xl shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
       <header className="flex items-center justify-between gap-md">
         <div>
           <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">

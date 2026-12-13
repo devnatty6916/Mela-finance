@@ -64,9 +64,9 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
   };
 
   return (
-    <div className="min-h-screen w-full flex gap-lg p-lg">
+    <div className="min-h-screen w-full flex gap-lg p-lg pb-24 lg:pb-lg">
       {/* Floating Sidebar (Desktop, Icons Only) */}
-      <aside className="sticky top-lg flex flex-col justify-between shrink-0 w-[68px] h-[calc(100vh-32px)] bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sidebar p-md shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+      <aside className="hidden lg:flex sticky top-lg flex-col justify-between shrink-0 w-[68px] h-[calc(100vh-32px)] bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sidebar p-md shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
         <div className="flex flex-col gap-2xl">
           {/* Brand */}
           <div className="flex items-center justify-center">
@@ -129,7 +129,7 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
         {/* Two Independent Top Navigation Containers */}
         <div className="sticky top-lg z-20 flex items-center gap-md">
           {/* Left: Title + Optional Page Actions */}
-          <header className="flex-1 min-h-[52px] flex items-center justify-between gap-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-card px-xl py-2.5 shadow-[0_2px_12px_rgba(27,27,30,0.03)]">
+          <header className="flex-1 min-h-[52px] flex items-center justify-between gap-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-card px-lg lg:px-xl py-2.5 shadow-[0_2px_12px_rgba(27,27,30,0.03)]">
             <span className="shrink-0 font-headline text-body-md font-semibold text-light-on-surface dark:text-dark-on-surface">
               {pageTitle}
             </span>
@@ -202,6 +202,34 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
         {/* Page Content */}
         <main className="flex flex-col gap-lg">{children}</main>
       </div>
+
+      {/* Mobile Floating Bottom Pill Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="lg:hidden fixed bottom-lg left-1/2 -translate-x-1/2 z-40 flex items-center gap-md bg-charcoal text-light-surface px-lg py-sm rounded-full shadow-[0_8px_24px_rgba(20,25,23,0.28)]"
+      >
+        {[...NAV_ITEMS, { label: "Settings", href: "/settings", icon: Settings }].map(
+          (item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-label={item.label}
+                aria-current={isActive ? "page" : undefined}
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition duration-state-change ${
+                  isActive
+                    ? "bg-lavender text-charcoal"
+                    : "text-light-surface/75 hover:text-light-surface"
+                }`}
+              >
+                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.2 : 1.75} />
+              </Link>
+            );
+          }
+        )}
+      </nav>
     </div>
   );
 }

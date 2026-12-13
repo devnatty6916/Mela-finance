@@ -67,7 +67,7 @@ export default function SettingsPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
           <label className="flex flex-col gap-xs">
             <span className="font-label text-label-md">Full Name</span>
             <input
@@ -134,7 +134,7 @@ export default function SettingsPage() {
             Appearance
           </h2>
         </div>
-        <div className="grid grid-cols-3 gap-md">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-md">
           <button
             type="button"
             onClick={() => handleSetTheme("light")}
@@ -192,7 +192,7 @@ export default function SettingsPage() {
             Financial Preferences
           </h2>
         </div>
-        <div className="grid grid-cols-2 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
           <label className="flex flex-col gap-xs">
             <span className="font-label text-label-md">Default Currency</span>
             <select

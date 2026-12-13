@@ -36,8 +36,8 @@ export default function ReportsAnalyticsPage() {
       {/* Controls */}
       <section className="flex flex-col gap-lg">
 
-        <div className="flex items-center justify-between gap-md">
-          <div className="flex items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-1 rounded-button border border-light-outline-variant dark:border-dark-outline-variant">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+          <div className="flex flex-wrap items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-1 rounded-button border border-light-outline-variant dark:border-dark-outline-variant">
             {PERIOD_OPTIONS.map((opt) => {
               const active = period === opt;
               return (
@@ -90,8 +90,8 @@ export default function ReportsAnalyticsPage() {
       )}
 
       {/* Row 1: Expense Analysis (Treemap) + Daily Spending (Calendar Heatmap) */}
-      <section className="grid grid-cols-12 gap-xl items-stretch">
-        <article className="col-span-7 min-h-[calc(100vh-190px)] bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-lg">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <article className="lg:col-span-7 lg:min-h-[calc(100vh-190px)] bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-lg">
           <header className="flex items-center justify-between">
             <div>
               <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
@@ -153,7 +153,7 @@ export default function ReportsAnalyticsPage() {
         </article>
 
         {/* Right Column: Calendar Heatmap + Income & Expense Comparison */}
-        <div className="col-span-5 flex flex-col gap-md">
+        <div className="lg:col-span-5 flex flex-col gap-md">
           <article className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col justify-between gap-sm">
           <header>
             <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">

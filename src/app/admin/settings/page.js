@@ -26,7 +26,7 @@ export default function SystemSettingsPage() {
       {/* 1. General Settings */}
       <section className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-lg">
         <h2 className="font-headline text-headline-md">General Settings</h2>
-        <div className="grid grid-cols-2 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
           <label className="flex flex-col gap-xs">
             <span className="font-label text-label-md">Platform Name</span>
             <input
@@ -102,7 +102,7 @@ export default function SystemSettingsPage() {
       {/* 4. Session Management & 5. Maintenance Mode */}
       <section className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-lg">
         <h2 className="font-headline text-headline-md">Session Management &amp; Maintenance</h2>
-        <div className="grid grid-cols-2 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
           <label className="flex flex-col gap-xs">
             <span className="font-label text-label-md">Idle Session Timeout</span>
             <select className="px-md py-sm rounded-dropdown border border-light-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
@@ -139,7 +139,7 @@ export default function SystemSettingsPage() {
 
       {/* 6. Backup and Recovery */}
       <section className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-lg">
-        <div className="flex items-center justify-between gap-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
           <div>
             <h2 className="font-headline text-headline-md">Backup &amp; Recovery</h2>
             <p className="text-body-md text-light-on-surface-variant">

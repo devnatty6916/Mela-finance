@@ -230,9 +230,9 @@ export default function BudgetSavingsPage() {
             </div>
           </header>
 
-          <div className="grid grid-cols-12 gap-lg items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
             {/* Left: Main Budget (Total Allocated Only) */}
-            <div className="col-span-4 flex flex-col justify-between gap-md p-xl rounded-card bg-pale-yellow text-charcoal">
+            <div className="lg:col-span-4 flex flex-col justify-between gap-md p-xl rounded-card bg-pale-yellow text-charcoal">
               <div className="flex flex-col items-start gap-xs">
                 <span className="font-metric text-metric-lg text-charcoal tabular-nums">
                   {symbol}{totalBudget.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -249,7 +249,7 @@ export default function BudgetSavingsPage() {
             </div>
 
             {/* Right: Allocated to Categories (Dashboard Card Arrangement) */}
-            <div className="col-span-8 grid grid-cols-2 gap-md">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-md">
               {categories.map((cat) => {
                 const pct = Math.min(100, Math.round((cat.spent / cat.limit) * 100));
                 const isMax = pct >= 100;

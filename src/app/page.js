@@ -50,8 +50,8 @@ export default function DashboardPage() {
       </section>
 
       {/* Top Row: 2x2 Summary Cards (5 cols) + Income vs. Expenses Chart (7 cols) */}
-      <section aria-label="Financial summary and cash flow" className="grid grid-cols-12 gap-lg items-stretch">
-        <div className="col-span-5 grid grid-cols-2 gap-md items-stretch">
+      <section aria-label="Financial summary and cash flow" className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-md items-stretch">
         {SUMMARY_CARDS.map((card) => {
           const Icon = CARD_ICONS[card.icon];
           if (card.variant === "yellow") {
@@ -146,11 +146,11 @@ export default function DashboardPage() {
       </section>
 
       {/* Bottom Row: Expense Breakdown (4 cols) + Recent Transactions (5 cols) + Monthly Summary (3 cols) */}
-      <section className="grid grid-cols-12 gap-lg items-stretch">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
         <ExpenseBreakdownChart />
 
         {/* Recent Transactions (5 cols) */}
-        <article className="col-span-5 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+        <article className="lg:col-span-5 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
           <header className="flex items-center justify-between gap-md">
             <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
               Recent Transactions
@@ -243,7 +243,7 @@ export default function DashboardPage() {
         </article>
 
         {/* Monthly Financial Summary (3 cols) */}
-        <article className="col-span-3 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col justify-between gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+        <article className="lg:col-span-3 bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col justify-between gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
           <header>
             <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
               Monthly Summary

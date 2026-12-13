@@ -8,6 +8,36 @@ html {
   -ms-overflow-style: none;
 }
 
+@media (max-width: 767px) {
+  html {
+    font-size: 68%;
+  }
+
+  button.rounded-button,
+  a.rounded-button {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  button.rounded-button span,
+  a.rounded-button span {
+    font-size: 0.7rem;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select {
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+
+  table th,
+  table td,
+  table th span,
+  table td span {
+    font-size: 0.75rem;
+  }
+}
+
 *::-webkit-scrollbar {
   display: none;
 }

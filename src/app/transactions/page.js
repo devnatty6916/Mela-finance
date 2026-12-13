@@ -233,7 +233,7 @@ export default function TransactionsPage() {
       {/* Transaction Table */}
       <section className="w-[95%] mx-auto h-[calc(100vh-110px)] flex flex-col bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
         {/* Tabs & Filter Bar */}
-        <div className="p-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-md">
+        <div className="p-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-md">
           {/* Tabs */}
           <div
             className="flex items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-1 rounded-button border border-light-outline-variant dark:border-dark-outline-variant"
@@ -268,7 +268,7 @@ export default function TransactionsPage() {
           </div>
 
           {/* Filter & Sort Controls */}
-          <div className="flex items-center gap-sm">
+          <div className="flex flex-wrap items-center gap-sm">
             <div className="relative flex items-center">
               <Search className="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-sm pointer-events-none" />
               <input

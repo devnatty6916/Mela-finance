@@ -143,7 +143,7 @@ export default function GoalsPage() {
         </button>
       }
     >
-      <div className="grid grid-cols-2 gap-xl items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
         {goals.map((goal) => {
           const pct = Math.min(100, Math.round((goal.saved / goal.target) * 100));
           const completed = pct >= 100;

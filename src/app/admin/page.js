@@ -44,7 +44,7 @@ export default function AdminDashboardPage() {
       </header>
 
       {/* 3 User Metrics Cards */}
-      <section className="grid grid-cols-3 gap-lg items-stretch">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
         <article className="bg-pale-yellow text-charcoal rounded-card p-2xl flex flex-col justify-between gap-lg">
           <header className="flex items-center justify-between">
             <h2 className="font-title text-title-md">Total Registered Users</h2>
@@ -90,8 +90,8 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* Registration Chart + Recent System Activities */}
-      <section className="grid grid-cols-12 gap-xl items-stretch">
-        <article className="col-span-7 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-xl">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <article className="lg:col-span-7 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col gap-xl">
           <header className="flex items-center justify-between gap-md">
             <div>
               <h2 className="font-headline text-headline-md">User Registrations</h2>
@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
           </svg>
         </article>
 
-        <article className="col-span-5 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col justify-between gap-lg">
+        <article className="lg:col-span-5 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col justify-between gap-lg">
           <header className="flex items-center justify-between">
             <h2 className="font-headline text-headline-md">Recent System Activities</h2>
             <Link

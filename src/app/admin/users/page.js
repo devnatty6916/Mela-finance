@@ -79,8 +79,8 @@ export default function UserManagementPage() {
       </header>
 
       {/* Search & Filters */}
-      <section className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-lg flex items-center justify-between gap-md">
-        <div className="relative flex items-center w-72">
+      <section className="bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div className="relative flex items-center w-full sm:w-72">
           <Search className="w-[18px] h-[18px] text-light-on-surface-variant absolute left-md pointer-events-none" />
           <input
             type="search"

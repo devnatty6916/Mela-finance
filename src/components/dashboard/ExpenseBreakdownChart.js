@@ -6,7 +6,7 @@ import { useCurrency } from "@/lib/currency";
 export default function ExpenseBreakdownChart() {
   const { symbol } = useCurrency();
   return (
-    <article className="col-span-4 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col justify-between gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+    <article className="lg:col-span-4 bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant p-2xl flex flex-col justify-between gap-lg shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
       <header>
         <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
           Expense Breakdown
