@@ -180,9 +180,9 @@ export default function BudgetSavingsPage() {
           <button
             type="button"
             onClick={() => setHistoryModalOpen(true)}
-            className="inline-flex items-center gap-xs px-md py-sm rounded-button border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low transition duration-state-change"
+            className="inline-flex items-center gap-xs px-md py-sm rounded-button border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low transition duration-state-change whitespace-nowrap"
           >
-            <History className="w-4 h-4" />
+            <History className="w-4 h-4 shrink-0" />
             <span className="font-label text-label-md">Budget History</span>
           </button>
           <button
@@ -191,9 +191,9 @@ export default function BudgetSavingsPage() {
               setBudgetDraftTotal(String(totalBudget));
               setBudgetModalOpen(true);
             }}
-            className="inline-flex items-center gap-xs px-md py-sm rounded-button bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition duration-state-change"
+            className="inline-flex items-center gap-xs px-md py-sm rounded-button bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition duration-state-change whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span className="font-label text-label-md">Create Budget</span>
           </button>
         </>

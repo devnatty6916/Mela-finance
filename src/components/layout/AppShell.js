@@ -152,46 +152,46 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
             </button>
 
             {profileOpen && (
-              <div className="absolute right-0 mt-sm w-48 rounded-dropdown bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-lg py-xs z-30">
+              <div className="absolute right-0 mt-sm w-52 rounded-dropdown bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-lg py-xs z-30">
                 <Link
                   href="/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-sm px-lg py-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+                  className="flex items-center gap-sm px-lg py-sm text-body-md whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
                 >
-                  <User className="w-[18px] h-[18px]" />
+                  <User className="w-[18px] h-[18px] shrink-0" />
                   <span>View Profile</span>
                 </Link>
                 <Link
                   href="/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-sm px-lg py-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+                  className="flex items-center gap-sm px-lg py-sm text-body-md whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
                 >
-                  <Settings className="w-[18px] h-[18px]" />
+                  <Settings className="w-[18px] h-[18px] shrink-0" />
                   <span>Settings</span>
                 </Link>
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="w-full flex items-center gap-sm px-lg py-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+                  className="w-full flex items-center gap-sm px-lg py-sm text-body-md whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
                 >
-                  {isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+                  {isDark ? <Sun className="w-[18px] h-[18px] shrink-0" /> : <Moon className="w-[18px] h-[18px] shrink-0" />}
                   <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
                 </button>
                 <Link
                   href="/admin"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-sm px-lg py-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+                  className="flex items-center gap-sm px-lg py-sm text-body-md whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
                 >
-                  <ShieldCheck className="w-[18px] h-[18px]" />
+                  <ShieldCheck className="w-[18px] h-[18px] shrink-0" />
                   <span>Admin Console</span>
                 </Link>
                 <div className="my-xs border-t border-light-outline-variant dark:border-dark-outline-variant" />
                 <button
                   type="button"
                   onClick={() => setProfileOpen(false)}
-                  className="w-full flex items-center gap-sm px-lg py-sm text-body-md text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40"
+                  className="w-full flex items-center gap-sm px-lg py-sm text-body-md whitespace-nowrap text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40"
                 >
-                  <LogOut className="w-[18px] h-[18px]" />
+                  <LogOut className="w-[18px] h-[18px] shrink-0" />
                   <span>Logout</span>
                 </button>
               </div>
@@ -206,7 +206,7 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
       {/* Mobile Floating Bottom Pill Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-lg left-1/2 -translate-x-1/2 z-40 flex items-center gap-md bg-charcoal text-light-surface px-lg py-sm rounded-full shadow-[0_8px_24px_rgba(20,25,23,0.28)]"
+        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-sm bg-charcoal text-light-surface px-md py-1.5 rounded-full shadow-[0_8px_24px_rgba(20,25,23,0.28)]"
       >
         {[...NAV_ITEMS, { label: "Settings", href: "/settings", icon: Settings }].map(
           (item) => {
@@ -218,13 +218,13 @@ export default function AppShell({ pageTitle = "Dashboard", topActions = null, c
                 href={item.href}
                 aria-label={item.label}
                 aria-current={isActive ? "page" : undefined}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition duration-state-change ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition duration-state-change ${
                   isActive
                     ? "bg-lavender text-charcoal"
-                    : "text-light-surface/75 hover:text-light-surface"
+                    : "text-light-surface/75 hover:bg-light-surface/15 hover:text-lavender"
                 }`}
               >
-                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.2 : 1.75} />
+                <Icon className="w-[18px] h-[18px]" strokeWidth={isActive ? 2.2 : 1.75} />
               </Link>
             );
           }

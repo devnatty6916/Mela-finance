@@ -50,7 +50,7 @@ export default function SelectMenu({
       {open && (
         <div
           role="listbox"
-          className="mela-modal-enter absolute right-0 mt-xs min-w-full w-max rounded-dropdown bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant py-xs z-40"
+          className="mela-modal-enter absolute left-0 lg:left-auto lg:right-0 mt-xs min-w-full w-max rounded-dropdown bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant py-xs z-40"
         >
           {normalized.map((opt) => {
             const isSelected = opt.value === value;

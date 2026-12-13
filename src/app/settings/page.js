@@ -316,7 +316,7 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => setDeleteAcctOpen(true)}
-            className="px-lg py-sm rounded-button bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container text-label-lg font-label"
+            className="px-lg py-sm rounded-button bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container text-label-lg font-label whitespace-nowrap shrink-0"
           >
             Delete Account
           </button>

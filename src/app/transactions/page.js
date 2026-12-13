@@ -231,7 +231,7 @@ export default function TransactionsPage() {
       )}
 
       {/* Transaction Table */}
-      <section className="w-[95%] mx-auto h-[calc(100vh-110px)] flex flex-col bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
+      <section className="w-full lg:w-[95%] mx-auto lg:h-[calc(100vh-110px)] flex flex-col bg-light-surface dark:bg-dark-surface rounded-card border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-[0_2px_12px_rgba(27,27,30,0.04)]">
         {/* Tabs & Filter Bar */}
         <div className="p-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-md">
           {/* Tabs */}

@@ -37,7 +37,7 @@ export default function ReportsAnalyticsPage() {
       <section className="flex flex-col gap-lg">
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
-          <div className="flex flex-wrap items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-1 rounded-button border border-light-outline-variant dark:border-dark-outline-variant">
+          <div className="flex items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-1 rounded-button border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto max-w-full">
             {PERIOD_OPTIONS.map((opt) => {
               const active = period === opt;
               return (
