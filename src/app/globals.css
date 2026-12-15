@@ -238,6 +238,21 @@ header.rounded-card {
   -webkit-backdrop-filter: none;
 }
 
+::selection {
+  background-color: rgba(159, 176, 155, 0.35);
+  color: #1B1B1E;
+}
+
+.dark ::selection {
+  background-color: rgba(183, 204, 178, 0.3);
+  color: #ECEAE4;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
 .mela-modal-enter {
   background-color: #FFFFFF;
   backdrop-filter: none;
